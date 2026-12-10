@@ -42,7 +42,7 @@ export function Header() {
         </nav>
 
         <div className="header-side">
-          <EmailLink address="iosifov.a.14@gmail.com" className="btn btn-quiet btn-sm" align="end">
+          <EmailLink address="iosifov.a.14@gmail.com" className="btn btn-quiet btn-sm">
             Email me
           </EmailLink>
           <button

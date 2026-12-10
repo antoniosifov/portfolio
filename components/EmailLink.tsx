@@ -1,55 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { copyText } from "@/lib/copy";
+import type { MouseEvent, ReactNode } from "react";
 
-const SHOWN_MS = 6000;
-
-/** A mailto link that also works on a computer with no mail app, where a browser silently does nothing with it:
- *  the click copies the address and a note offers Gmail, while a mail app, if there is one, still opens. */
-export function EmailLink({
-  address,
-  className,
-  align = "start",
-  children,
-}: {
-  address: string;
-  className: string;
-  /** Which edge of the button the note lines up with. */
-  align?: "start" | "end";
-  children: ReactNode;
-}) {
-  const [shown, setShown] = useState(false);
-  const timer = useRef(0);
-
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  const onClick = () => {
-    void copyText(address).then((copied) => {
-      if (!copied) return;
-      setShown(true);
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setShown(false), SHOWN_MS);
-    });
-  };
-
+/** Email me. A mailto link does nothing on a computer with no mail app, so on a computer (a fine pointer that can
+ *  hover) the press opens a new Gmail message in a new tab instead. On a phone the mailto link stays: it opens the
+ *  mail app, Gmail's included. Without script it is the plain mailto link. */
+export function EmailLink({ address, className, children }: { address: string; className: string; children: ReactNode }) {
   const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(address)}`;
 
+  const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    event.preventDefault();
+    window.open(gmail, "_blank", "noopener,noreferrer");
+  };
+
   return (
-    <span className="email-link" data-align={align}>
-      <a className={className} href={`mailto:${address}`} onClick={onClick}>
-        {children}
-      </a>
-      <span className="email-note" role="status" data-shown={shown ? "" : undefined}>
-        {shown ? (
-          <>
-            Copied {address} ·{" "}
-            <a href={gmail} target="_blank" rel="noreferrer">
-              Open Gmail
-            </a>
-          </>
-        ) : null}
-      </span>
-    </span>
+    <a className={className} href={`mailto:${address}`} onClick={onClick}>
+      {children}
+    </a>
   );
 }
