@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import { navigation } from "@/data/portfolio";
+import { EmailLink } from "./EmailLink";
 import { useChapter, useMenu, useScrolled } from "@/lib/quiet/chrome";
 import { Icon } from "./Icons";
 import { Logo } from "./Logo";
@@ -41,9 +42,9 @@ export function Header() {
         </nav>
 
         <div className="header-side">
-          <a className="btn btn-quiet btn-sm" href="mailto:iosifov.a.14@gmail.com">
+          <EmailLink address="iosifov.a.14@gmail.com" className="btn btn-quiet btn-sm" align="end">
             Email me
-          </a>
+          </EmailLink>
           <button
             ref={button}
             type="button"

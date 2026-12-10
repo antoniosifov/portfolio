@@ -2,35 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { contactLinks } from "@/data/portfolio";
+import { copyText } from "@/lib/copy";
+import { EmailLink } from "./EmailLink";
 import { HeroStage } from "./HeroStage";
 import { Icon } from "./Icons";
 
 const COPIED_MS = 1600;
 
 const email = contactLinks.find((link) => link.href.startsWith("mailto:"));
-
-/** Writes the address to the clipboard; falls back to a selected field where the async API is missing. */
-async function copyText(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const field = document.createElement("textarea");
-    field.value = text;
-    field.setAttribute("readonly", "");
-    field.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
-    document.body.append(field);
-    field.select();
-    let done = false;
-    try {
-      done = document.execCommand("copy");
-    } catch {
-      done = false;
-    }
-    field.remove();
-    return done;
-  }
-}
 
 /** "Copy", then "Copied" for 1.6 s. Its state is its own, so a press re-renders this button and nothing else. */
 function CopyEmail({ value }: { value: string }) {
@@ -84,9 +63,9 @@ export function Contact() {
             through any project.
           </p>
           <div className="contact-actions">
-            <a className="btn btn-primary" href={email?.href ?? "mailto:iosifov.a.14@gmail.com"}>
+            <EmailLink address={email?.value ?? "iosifov.a.14@gmail.com"} className="btn btn-primary">
               Email me <Icon name="arrow-right" size={16} />
-            </a>
+            </EmailLink>
             <span className="last-trace" aria-hidden="true">
               <i className="last-gap" />
             </span>
