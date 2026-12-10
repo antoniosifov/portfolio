@@ -79,13 +79,23 @@ export function Contact() {
         <ul className="contact-links">
           {contactLinks.map((link) => (
             <li key={link.label}>
-              <a href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
-                <span className="contact-label">
-                  {link.label}
-                  <Icon name="arrow-up-right" size={14} />
-                </span>
-                <span className="contact-value">{link.value}</span>
-              </a>
+              {link === email ? (
+                <EmailLink address={link.value}>
+                  <span className="contact-label">
+                    {link.label}
+                    <Icon name="arrow-up-right" size={14} />
+                  </span>
+                  <span className="contact-value">{link.value}</span>
+                </EmailLink>
+              ) : (
+                <a href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+                  <span className="contact-label">
+                    {link.label}
+                    <Icon name="arrow-up-right" size={14} />
+                  </span>
+                  <span className="contact-value">{link.value}</span>
+                </a>
+              )}
               {link === email ? <CopyEmail value={link.value} /> : null}
             </li>
           ))}
